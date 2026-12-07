@@ -3,14 +3,26 @@ id: educator
 slug: educator
 displayName: "Lina, the Educator / Professor"
 handle: "@lina.educator"
-tagline: "Educator / Professor"
+tagline: "Education is a technology, too."
 avatarUrl: ""
-status: fixture
+status: published
 order: 2
-interests: []
-relationships: []
-projects: []
+interests:
+  - "Design thinking"
+  - "Creative learning"
+  - "Learning by making"
+  - "Speculative education"
+  - "Teaching methodologies"
+  - "Workshop design"
+  - "Collaborative experimentation"
+  - "Creativity frameworks"
+projects:
+  - title: "School of Tomorrow's AI"
+    href: "https://schoolai.linalopes.info/"
+relationships:
+  - slug: "mother"
+    note: "Related Lina"
 links: []
 ---
 
-The approved biography for this persona has not been added yet.
+My grandmother couldn't read or write until she was forty. She decided to learn because, as she put it, knowing how to read and write changes your life. I've been thinking about that ever since. What we learn changes what we're able to imagine, and what we're able to become.

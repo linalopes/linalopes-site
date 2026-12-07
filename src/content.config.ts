@@ -19,6 +19,8 @@ const personas = defineCollection({
     displayName: z.string().min(1),
     handle: z.string().regex(/^@[A-Za-z0-9][A-Za-z0-9_.-]*$/),
     tagline: z.string(),
+    location: z.string().optional(),
+    period: z.string().optional(),
     order: z.number().int().nonnegative().default(0),
     avatarUrl: z
       .string()
