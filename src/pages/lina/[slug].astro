@@ -42,6 +42,13 @@ const known = new Map(personas.map((entry) => [entry.data.slug, entry.data.displ
         <h1>{persona.data.displayName}</h1>
         <p class="profile__handle">{persona.data.handle}</p>
         {persona.data.tagline && <p class="profile__role">{persona.data.tagline}</p>}
+        {
+          (persona.data.location || persona.data.period) && (
+            <p class="profile__meta">
+              {[persona.data.location, persona.data.period].filter(Boolean).join(' · ')}
+            </p>
+          )
+        }
         <p class="profile__count">{ownPosts.length} {ownPosts.length === 1 ? 'post' : 'posts'}</p>
       </div>
     </header>
