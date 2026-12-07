@@ -1,0 +1,18 @@
+---
+import { personaTint } from '../data/persona-tints';
+import { href } from '../lib/paths';
+
+interface Props {
+  slug: string;
+  avatarUrl: string;
+  size?: 'sm' | 'md' | 'lg';
+  label?: string;
+}
+
+const { slug, avatarUrl, size = 'md', label = '' } = Astro.props;
+const src = avatarUrl || href('collage/eye.svg');
+---
+
+<span class:list={['avatar', `avatar--${size}`]} style={`--avatar-tint: ${personaTint(slug)}`}>
+  <img src={src} alt={label} width="96" height="96" />
+</span>

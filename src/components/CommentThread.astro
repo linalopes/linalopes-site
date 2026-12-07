@@ -1,0 +1,39 @@
+---
+import Avatar from './Avatar.astro';
+import CommentAction from './CommentAction.astro';
+import type { ResolvedComment } from '../lib/demo-feed';
+import { formatFeedDate } from '../lib/dates';
+import { href } from '../lib/paths';
+
+interface Props {
+  postId: string;
+  comments: ResolvedComment[];
+}
+
+const { postId, comments } = Astro.props;
+---
+
+<section class="comments" aria-label="Comments">
+  {
+    comments.length > 0 && (
+      <ol class="comment-list">
+        {comments.map((comment) => (
+          <li class="comment">
+            <a class="comment__who" href={href(`/lina/${comment.persona.slug}/`)}>
+              <Avatar slug={comment.persona.slug} avatarUrl={comment.persona.avatarUrl} size="sm" />
+              <span class="comment__names">
+                <span class="comment__name">{comment.persona.displayName}</span>
+                <span class="comment__handle">{comment.persona.handle}</span>
+              </span>
+            </a>
+            <time class="comment__time" datetime={comment.postedOn}>
+              {formatFeedDate(comment.postedOn)}
+            </time>
+            <p class="comment__body">{comment.body}</p>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+  <CommentAction postId={postId} />
+</section>

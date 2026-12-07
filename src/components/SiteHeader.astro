@@ -1,0 +1,56 @@
+---
+import { site } from '../config/site';
+import { href, normalizePath } from '../lib/paths';
+
+const links = [
+  { path: '/', label: 'Feed', hash: '' },
+  { path: '/#linas', label: 'Linas', hash: 'linas' },
+  { path: '/about/', label: 'About', hash: '' },
+  { path: '/contact/', label: 'Contact', hash: '' },
+];
+
+const current = normalizePath(Astro.url.pathname);
+const here = Astro.url.hash;
+
+function isCurrent(path: string, hash: string): boolean {
+  if (hash === 'linas') return current === normalizePath(href('/')) && here === '#linas';
+  if (path === '/') return current === normalizePath(href('/')) && here !== '#linas';
+  return normalizePath(href(path)) === current;
+}
+---
+
+<header class="topbar">
+  <div class="shell topbar__inner">
+    <a class="wordmark" href={href('/')}>{site.name}</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a href={href(link.path)} aria-current={isCurrent(link.path, link.hash) ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <details class="nav-drawer">
+      <summary>
+        <span class="nav-drawer__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="visually-hidden">Menu</span>
+      </summary>
+      <nav aria-label="Menu">
+        <ul>
+          {
+            links.map((link) => (
+              <li>
+                <a href={href(link.path)}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

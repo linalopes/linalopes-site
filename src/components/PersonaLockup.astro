@@ -1,0 +1,28 @@
+---
+import { avatarMark } from '../lib/avatar';
+import type { ResolvedPersona } from '../lib/demo-feed';
+import { href } from '../lib/paths';
+
+interface Props {
+  persona: ResolvedPersona;
+}
+
+const { persona } = Astro.props;
+const mark = avatarMark(persona.slug, persona.displayName);
+---
+
+<a class="lockup" href={href(`/lina/${persona.slug}/`)}>
+  {
+    persona.avatarUrl ? (
+      <img class="lockup__avatar" src={persona.avatarUrl} alt="" width="48" height="48" />
+    ) : (
+      <span class="lockup__avatar" aria-hidden="true">
+        {mark}
+      </span>
+    )
+  }
+  <span class="lockup__text">
+    <span class="lockup__name">{persona.displayName}</span>
+    <span class="lockup__handle">{persona.handle}</span>
+  </span>
+</a>

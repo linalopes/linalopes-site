@@ -1,0 +1,38 @@
+---
+import { href, normalizePath } from '../lib/paths';
+
+const links = [
+  { path: '/', label: 'Feed' },
+  { path: '/#linas', label: 'Linas' },
+  { path: '/about/', label: 'About' },
+  { path: '/contact/', label: 'Contact' },
+];
+
+const current = normalizePath(Astro.url.pathname);
+
+function isCurrent(path: string): boolean {
+  if (path.includes('#')) return false;
+  return normalizePath(href(path)) === current;
+}
+---
+
+<footer class="site-footer">
+  <div class="shell">
+    <p>Visitors can read. They cannot register or publish.</p>
+    <p class="site-footer__note">Design fixtures, not the archive.</p>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Mobile">
+  <ul>
+    {
+      links.map((link) => (
+        <li>
+          <a href={href(link.path)} aria-current={isCurrent(link.path) ? 'page' : undefined}>
+            <span>{link.label}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

@@ -1,0 +1,14 @@
+---
+import { collagePieces } from '../data/collage';
+import { href } from '../lib/paths';
+---
+
+<div class="collage">
+  {
+    collagePieces.map((piece) => (
+      <img class={piece.className} src={href(piece.src)} alt={piece.alt} width="480" height="360" />
+    ))
+  }
+  <img class="collage__gesture" src={href('collage/gesture.svg')} alt="" width="400" height="420" />
+  <span class="collage__star" aria-hidden="true">*</span>
+</div>

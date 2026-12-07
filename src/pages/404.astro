@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+import { href } from '../lib/paths';
+---
+
+<BaseLayout title={`Page not found · ${site.name}`} description="This page is not on Lina's Verse.">
+  <div class="shell page-block">
+    <header class="page-hero">
+      <p class="kicker">404</p>
+      <h1>Page not found</h1>
+      <p class="hero__line"><a href={href('/')}>Return to the feed</a></p>
+    </header>
+  </div>
+</BaseLayout>

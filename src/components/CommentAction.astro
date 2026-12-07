@@ -1,0 +1,18 @@
+---
+interface Props {
+  postId: string;
+}
+
+const { postId } = Astro.props;
+const noteId = `comment-note-${postId}`;
+---
+
+<div class="comment-action">
+  <button type="button" disabled aria-disabled="true" aria-describedby={noteId}>
+    Comment · Demo only
+  </button>
+  <p id={noteId} class="comment-action__note">
+    This does not publish. Later it opens a Google Form with post id <code>{postId}</code> filled in.
+    The owner chooses which persona is commenting.
+  </p>
+</div>

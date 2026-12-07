@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+  <defs>
+    <pattern id="halftone" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#a21caf"/>
+    </pattern>
+  </defs>
+  <rect width="300" height="220" fill="#ffffff"/>
+  <ellipse cx="160" cy="110" rx="110" ry="52" fill="url(#halftone)"/>
+  <circle cx="168" cy="110" r="22" fill="#22113e"/>
+  <circle cx="176" cy="102" r="6" fill="#08f2db"/>
+</svg>

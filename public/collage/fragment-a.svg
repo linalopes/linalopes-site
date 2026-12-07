@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560">
+  <defs>
+    <pattern id="halftone" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.7" fill="#22113e"/>
+    </pattern>
+    <radialGradient id="iris" cx="48%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#ff6ca7"/>
+      <stop offset="100%" stop-color="#22113e"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="560" fill="#ea7dff"/>
+  <ellipse cx="250" cy="250" rx="150" ry="78" fill="url(#halftone)"/>
+  <ellipse cx="250" cy="250" rx="62" ry="62" fill="url(#iris)"/>
+  <circle cx="250" cy="250" r="24" fill="#22113e"/>
+  <circle cx="262" cy="238" r="8" fill="#ffffff"/>
+  <path d="M70 168c70-50 210-58 320-8" fill="none" stroke="#22113e" stroke-width="8" stroke-linecap="round"/>
+</svg>

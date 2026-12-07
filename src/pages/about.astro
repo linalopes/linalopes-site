@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  title={`About · ${site.name}`}
+  description="Placeholder for an about text. No biography is published here."
+>
+  <div class="shell page-block">
+    <header class="page-hero">
+      <p class="kicker">Placeholder</p>
+      <h1>About</h1>
+      <p class="hero__line">Same network. Not a studio site.</p>
+    </header>
+    <article class="sheet prose">
+      <p>No biography is published here.</p>
+      <p>No curriculum vitae, employment history, or personal narrative has been added.</p>
+    </article>
+  </div>
+</BaseLayout>

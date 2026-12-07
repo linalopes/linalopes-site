@@ -1,0 +1,29 @@
+---
+import Avatar from './Avatar.astro';
+import type { PersonaEntry } from '../lib/personas';
+import { href } from '../lib/paths';
+
+interface Props {
+  personas: PersonaEntry[];
+  layout: 'list' | 'strip';
+}
+
+const { personas, layout } = Astro.props;
+---
+
+<ul class:list={['lina-list', layout === 'strip' && 'lina-list--strip']}>
+  {
+    personas.map((persona) => (
+      <li>
+        <a class="lina-row" href={href(`/lina/${persona.data.slug}/`)}>
+          <Avatar slug={persona.data.slug} avatarUrl={persona.data.avatarUrl} size="md" />
+          <span class="lina-row__text">
+            <span class="visually-hidden">{persona.data.displayName}. </span>
+            <span class="lina-row__handle">{persona.data.handle}</span>
+            <span class="lina-row__role">{persona.data.tagline}</span>
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

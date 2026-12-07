@@ -1,0 +1,71 @@
+/* =========================================================
+   Lina's Verse — tokens
+   Source: School of Tomorrow's AI brand kit (tokens.json).
+   Local overrides are marked below and explained in docs/brand.md.
+   ========================================================= */
+
+:root {
+  /* Brand primitives. Do not replace these. */
+  --brand-deep-purple: #22113e;
+  --brand-gray-green: #cad8d8;
+  --brand-pink: #ea7dff;
+  --brand-turquoise: #08f2db;
+  --brand-white: #ffffff;
+  --brand-magenta: #a21caf;
+  --brand-coral: #ff6ca7;
+  --brand-violet: #773aef;
+
+  --font-title: "Space Grotesk", sans-serif;
+  --font-text: "Inter", sans-serif;
+  --font-mono: "Courier Prime", monospace;
+
+  --h1-size: 64px;
+  --h1-line: 1.05;
+  --h1-letter: -0.02em;
+  --h1-weight: 300;
+  --h2-size: 40px;
+  --h2-line: 1.1;
+  --h2-letter: -0.01em;
+  --h2-weight: 300;
+  --h3-size: 24px;
+  --h3-line: 1.2;
+  --h3-letter: -0.01em;
+  --h3-weight: 500;
+  --body-size: 16px;
+  --body-line: 1.55;
+  --body-weight: 300;
+
+  --space-1: 6px;
+  --space-2: 10px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 36px;
+  --space-6: 52px;
+  --radius: 4px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --page-max: 1120px;
+  --radius-card: 22px;
+
+  /* Semantic roles. See docs/brand.md.
+     The page wash is pink mixed into white, not a new pigment.
+     Cards stay white. Violet and coral are decorative only. */
+  --color-bg: color-mix(in srgb, var(--brand-pink) 28%, var(--brand-white));
+  --color-reading: var(--brand-white);
+  --color-text: var(--brand-deep-purple);
+  --color-band: var(--brand-pink);
+  --color-band-text: var(--brand-deep-purple);
+  --color-chrome: var(--brand-deep-purple);
+  --color-chrome-text: var(--brand-white);
+  --color-muted-on-dark: var(--brand-gray-green);
+  --color-primary: var(--brand-pink);
+  --color-on-primary: var(--brand-deep-purple);
+  --color-link: var(--brand-magenta);
+  --color-link-underline: rgba(162, 28, 175, 0.4);
+  --color-link-hover: var(--brand-pink);
+  --color-link-on-dark: var(--brand-turquoise);
+  --color-link-on-dark-hover: var(--brand-pink);
+  --color-border: rgba(34, 17, 62, 0.14);
+  --color-border-strong: rgba(34, 17, 62, 0.18);
+  --color-border-on-dark: rgba(255, 255, 255, 0.14);
+}

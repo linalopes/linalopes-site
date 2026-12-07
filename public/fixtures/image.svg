@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#EA7DFF"/>
+  <rect x="72" y="72" width="1056" height="531" fill="none" stroke="#22113E" stroke-width="8"/>
+  <circle cx="600" cy="300" r="88" fill="#22113E"/>
+  <text x="600" y="500" text-anchor="middle" fill="#22113E" font-family="Courier, monospace" font-size="42">FIXTURE IMAGE</text>
+</svg>
