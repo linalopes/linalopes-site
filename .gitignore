@@ -5,3 +5,5 @@ dist/
 *.log
 .env
 .env.*
+src/data/feeds/*.tmp
+src/data/feeds/*.bak

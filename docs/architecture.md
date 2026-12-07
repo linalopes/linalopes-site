@@ -2,7 +2,7 @@
 
 Lina's Verse is a static Astro site. Visitors read a feed of personas. They cannot register or publish. One person authors the network by writing as more than one identity. That coexistence is the work.
 
-This sprint builds the shell, the theme, persona pages, and a fixture feed. It does not connect Google Sheets.
+The shell, theme, and persona pages are in place. The public feed reads committed snapshots and can refresh them from the published CSVs in the browser. Forms, field contracts, and the iPhone workflow are in `docs/publishing.md`.
 
 ## Routes
 
@@ -21,34 +21,27 @@ If the repository name changes, change `repositoryName` in `astro.config.mjs`. A
 
 Markdown in `src/content/personas/` is validated by `src/content.config.ts`. Editorial rules are in `docs/personas.md`. Any number of files is valid. Drafts are schema-checked and are not given routes. `fixture` and `published` are listed.
 
-## Fixture feed
+## Published feed
 
-Posts and comments for this sprint live in `src/data/fixtures/feed.ts`. They are not a CSV contract and the ids are not permanent post ids.
+`src/lib/personas.ts` loads `src/data/feeds/posts.json` and `src/data/feeds/comments.json`, then joins them to the persona collection. The homepage and each persona page render that archive. Both sections are marked `data-feed-source="snapshot"`.
 
-`src/lib/demo-feed.ts` attaches each comment to its post and each post to a persona. A fixture that names a missing persona fails the build. The home page renders that joined feed. A persona page renders the same cards filtered to that slug.
+`src/data/fixtures/feed.ts` and `src/lib/demo-feed.ts` remain for tests. Public pages do not render them.
 
-The feed section is marked `data-feed-source="fixture"`. A later browser refresh can target that node. Nothing fetches it today.
+`src/scripts/feed-client.ts` fetches the two CSV URLs after load, when the tab becomes visible, and when Refresh is clicked. It parses both with the same modules as the Node script. It replaces the feed only when the pair validates. A selected category filter is left as it is. There is no polling.
 
-Media in the fixture feed is SVG in `public/fixtures/`. Real media should be `https` Cloudinary URLs. The repository should not gain image or video binaries.
+New post and Comment call `crypto.randomUUID()` in the click handler and open the forms from `src/config/forms.ts`. Like and Share stay disabled.
 
-The comment control is a disabled button. The note under it names the fixture post id and says the control does nothing. A later version should be a link that opens a Google Form with the post id prefilled. The owner chooses the commenting persona in that form. There will be no inline editor and no accounts.
+Real media is an HTTPS URL. The repository does not store image or video binaries. A failed media request is replaced in the card and does not remove the feed.
 
-## Where CSV links go later
+## CSV links
 
 Only this file:
 
 `src/config/feeds.ts`
 
-```ts
-export const postsCsvUrl = '';
-export const commentsCsvUrl = '';
-```
+Form URLs and entry ids live only in `src/config/forms.ts`.
 
-Replace each empty string with the owner's published CSV URL. Do not add spreadsheet ids, form ids, column names, or credentials anywhere else first. The column contract is a later decision. This sprint does not guess it.
-
-Planned path, not built:
-
-Google Forms → Google Sheets, published as CSV → a refresh step reads the CSV → the static pages render a snapshot → the browser tries one refresh after load and keeps the snapshot if parsing fails.
+Google Forms → Google Sheets, published as CSV → `npm run refresh-feeds` writes both snapshots together, or the browser applies the same pair → the static pages render the snapshot if the live fetch fails. `astro build` does not use the network. Invalid CSV does not replace the last valid pair. A header-only CSV is an empty archive.
 
 ## What to reuse from SchoolAI
 
@@ -56,25 +49,26 @@ Inspected in `SchoolAI-landing-page`. Do not copy its spreadsheet, tab ids, colu
 
 Reuse the shape of the pipeline:
 
-1. **One parser for Node and the browser.** `src/lib/sheets/csv.ts` handles a UTF-8 BOM, CRLF and LF, quoted commas, escaped quotes, and multiline fields. It checks that required headers exist. It does not use the `csv-parse` package, so the same file can run in the refresh script and in the page. Port that behavior when a Lina's Verse column contract exists. Do not port it before the columns are known.
+1. **One parser for Node and the browser.** SchoolAI's `src/lib/sheets/csv.ts` handles a UTF-8 BOM, CRLF and LF, quoted commas, escaped quotes, and multiline fields. It checks that required headers exist. It does not use the `csv-parse` package. Lina's Verse uses the same approach in `src/lib/feeds/csv.ts`.
 
-2. **Typed adapters.** SchoolAI parses each feed in its own module (`hero.ts`, and the other sheet adapters) into a typed result plus warnings. Posts and comments should follow that split once their columns exist. Invalid rows fail the refresh. They must not replace a last-known-good snapshot.
+2. **Typed adapters.** SchoolAI parses each feed in its own module. Posts and comments do the same in `src/lib/feeds/posts.ts` and `src/lib/feeds/comments.ts`. Invalid rows fail the refresh. They must not replace a last-known-good snapshot.
 
-3. **Snapshots.** `src/lib/sheets/snapshot.ts` reads committed JSON from `src/data/feeds/` using `process.cwd()`, so the build does not depend on a path inside the bundled output. Writes in `scripts/refresh-feeds.ts` are atomic, time out at 15 seconds, and skip a commit when the items and source URL are unchanged. Production `astro build` does not call the network. A missing snapshot fails the build. A network failure with a snapshot present keeps the snapshot. Invalid editorial data does not overwrite the snapshot.
+3. **Snapshots.** SchoolAI reads committed JSON from `src/data/feeds/` using `process.cwd()`, so the build does not depend on a path inside the bundled output. Lina's Verse does the same. Writes time out at 15 seconds. Production `astro build` does not call the network. A missing snapshot fails the build. A network failure with a snapshot present keeps the snapshot. Invalid editorial data does not overwrite the snapshot. The two Lina's Verse files are replaced together.
 
-4. **Browser refresh.** `src/components/home/Hero.astro` renders the snapshot on the server into a node with `data-feed`. `src/scripts/homepage.ts` fetches the published CSV once, with `feedClientTimeoutMs` of 8 seconds, parses it with the same function as the Node script, and replaces the node's markup only when parsing succeeds. The `catch` leaves the server HTML in place.
+4. **Browser refresh.** SchoolAI renders the snapshot on the server, fetches the published CSV once, with `feedClientTimeoutMs` of 8 seconds, parses it with the same function as the Node script, and replaces the markup only when parsing succeeds. The `catch` leaves the server HTML in place. Lina's Verse follows that, and also refreshes when the tab becomes visible or when Refresh is clicked.
 
-Lina's Verse should grow the same four pieces for posts and comments, aimed at `data-feed-source`, after the owner supplies the two CSV URLs and the columns. Likely files, not created now:
+Those four pieces now live here, with one difference: posts and comments are validated and written as a pair, so a comment cannot be published against a post set that does not contain its parent.
 
 - `src/lib/feeds/csv.ts`
 - `src/lib/feeds/posts.ts`
 - `src/lib/feeds/comments.ts`
+- `src/lib/feeds/published.ts`
 - `src/data/feeds/posts.json`
 - `src/data/feeds/comments.json`
 - `scripts/refresh-feeds.ts`
-- `src/scripts/feed-refresh.ts`
+- `src/scripts/feed-client.ts`
 
-Cloudinary files stay remote. Refresh and build must not download them into Git. That matches SchoolAI's media rule.
+Cloudinary files stay remote. Refresh and build must not download them into Git.
 
 ## Deploy
 

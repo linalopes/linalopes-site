@@ -1,6 +1,7 @@
 ---
 import Avatar from './Avatar.astro';
 import CommentAction from './CommentAction.astro';
+import RichText from './RichText.astro';
 import type { ResolvedComment } from '../lib/demo-feed';
 import { formatFeedDate } from '../lib/dates';
 import { href } from '../lib/paths';
@@ -29,7 +30,9 @@ const { postId, comments } = Astro.props;
             <time class="comment__time" datetime={comment.postedOn}>
               {formatFeedDate(comment.postedOn)}
             </time>
-            <p class="comment__body">{comment.body}</p>
+            <p class="comment__body">
+              <RichText text={comment.body} />
+            </p>
           </li>
         ))}
       </ol>

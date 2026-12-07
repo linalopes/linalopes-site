@@ -1,19 +1,21 @@
 /**
- * Published CSV endpoints for the future feed.
+ * Published CSV endpoints. This file is the only place those URLs are defined.
+ * The Forms live in src/config/forms.ts.
  *
- * INSERT THE OWNER'S LINKS HERE, and nowhere else:
- *   postsCsvUrl    — published CSV for posts
- *   commentsCsvUrl — published CSV for comments
- *
- * Both values stay empty strings until those links exist.
- * Do not invent spreadsheet ids, form ids, column headers, or credentials in this file.
- *
- * Planned pipeline (not built): Google Forms → Google Sheets published CSV → browser refresh → Astro.
- * See docs/architecture.md.
+ * Both feeds are public and read-only. There is no API token.
+ * Google may cache a published CSV for several minutes.
  */
 
-/** Paste the published posts CSV URL here. */
-export const postsCsvUrl = '';
+/** Published posts CSV. */
+export const postsCsvUrl =
+  'https://docs.google.com/spreadsheets/d/e/2PACX-1vQf4-iMZCZ7TkdHMLLEI0G0uplKCkGKpe7MhGMPNlfxhDnnphNudH55YKezaLMtoo0Q7IlxuSh6bDkk/pub?gid=1486670481&single=true&output=csv';
 
-/** Paste the published comments CSV URL here. */
-export const commentsCsvUrl = '';
+/** Published comments CSV. */
+export const commentsCsvUrl =
+  'https://docs.google.com/spreadsheets/d/e/2PACX-1vQf4-iMZCZ7TkdHMLLEI0G0uplKCkGKpe7MhGMPNlfxhDnnphNudH55YKezaLMtoo0Q7IlxuSh6bDkk/pub?gid=1990852473&single=true&output=csv';
+
+/** Browser refresh gives up after this long and keeps the page as it is. */
+export const feedClientTimeoutMs = 8000;
+
+/** Snapshot refresh gives up after this long and keeps the committed files. */
+export const feedRefreshTimeoutMs = 15000;

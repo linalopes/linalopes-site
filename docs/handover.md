@@ -1,6 +1,8 @@
 # Handover — 2026-12-07, redesign
 
-The site was redesigned in place. The Astro architecture, empty CSV slots, and fixture feed are still the data model. Review branch: `feature/linas-verse-v0.2` on `linalopes/linalopes-site`. `main` is a different website and is not part of this history.
+This note describes the earlier visual redesign. The live CSV pipeline is in `docs/publishing.md`. The six persona Markdown files on this branch are the approved text. Public pages render the snapshot archive, not the fixture feed.
+
+The site was redesigned in place. Review branch: `feature/linas-verse-v0.2` on `linalopes/linalopes-site`. `main` is a different website and is not part of this history.
 
 ## What changed
 

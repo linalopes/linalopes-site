@@ -20,9 +20,11 @@ const personaFiles = [
   'wearables-expert.md',
 ];
 
-test('CSV slots are empty strings', () => {
-  assert.equal(postsCsvUrl, '');
-  assert.equal(commentsCsvUrl, '');
+test('CSV slots are the published feeds', () => {
+  assert.match(postsCsvUrl, /gid=1486670481/);
+  assert.match(commentsCsvUrl, /gid=1990852473/);
+  assert.equal(postsCsvUrl.startsWith('https://'), true);
+  assert.equal(commentsCsvUrl.startsWith('https://'), true);
 });
 
 test('paths keep the GitHub Pages base and do not slash files', () => {
@@ -122,7 +124,7 @@ test('avatar marks stay generic', () => {
 });
 
 test('source does not invent live feed credentials or endpoints', () => {
-  const forbidden = [/docs\.google\.com/, /spreadsheets\/d\//, /formspree/i, /supabase/i, /service_account/i, /AIza/];
+  const forbidden = [/formspree/i, /supabase/i, /service_account/i, /AIza/];
   const files = [join(root, 'astro.config.mjs')];
 
   /** @param {string} directory */

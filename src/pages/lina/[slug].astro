@@ -4,8 +4,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Avatar from '../../components/Avatar.astro';
 import PostCard from '../../components/PostCard.astro';
 import { site } from '../../config/site';
-import { loadFixtureFeed, loadListedPersonas } from '../../lib/personas';
 import { href } from '../../lib/paths';
+import { loadArchiveFeed, loadListedPersonas, toResolvedPersona } from '../../lib/personas';
+import { postsForPersona } from '../../lib/feeds/resolve';
 
 export async function getStaticPaths() {
   const personas = await loadListedPersonas();
@@ -15,14 +16,14 @@ export async function getStaticPaths() {
 }
 
 const slug = Astro.params.slug;
-const personas = await loadListedPersonas();
+const { personas, posts, feeds } = await loadArchiveFeed();
 const persona = personas.find((entry) => entry.data.slug === slug);
 if (!persona) {
   throw new Error(`Missing persona ${slug}`);
 }
 const { Content } = await render(persona);
-const { posts } = await loadFixtureFeed();
-const ownPosts = posts.filter((post) => post.persona.slug === persona.data.slug);
+const ownPosts = postsForPersona(posts, persona.data.slug);
+const personaBoot = personas.map(toResolvedPersona);
 const title = `${persona.data.displayName} · ${site.name}`;
 const description = persona.data.tagline || `${persona.data.displayName} on ${site.name}.`;
 const known = new Map(personas.map((entry) => [entry.data.slug, entry.data.displayName]));
@@ -138,16 +139,33 @@ const known = new Map(personas.map((entry) => [entry.data.slug, entry.data.displ
           }
         </section>
       </article>
-      <section class="stack" aria-labelledby="persona-posts-title">
-        <h2 id="persona-posts-title">Posts</h2>
-        {
-          ownPosts.length === 0 ? (
-            <p class="sheet empty">No fixture posts for this persona.</p>
-          ) : (
-            ownPosts.map((post) => <PostCard post={post} />)
-          )
-        }
+      <section
+        class="stack"
+        aria-labelledby="persona-posts-title"
+        data-feed-source="snapshot"
+        data-persona-slug={persona.data.slug}
+        data-empty-copy="No posts yet."
+      >
+        <div class="feed__bar">
+          <h2 id="persona-posts-title">Posts</h2>
+          <div class="feed__tools">
+            <button class="publish-button" type="button" data-action="new-post">New post</button>
+            <button class="publish-button" type="button" data-action="refresh">Refresh</button>
+          </div>
+        </div>
+        <p class="feed-status" role="status"></p>
+        <div class="feed-list">
+          {ownPosts.map((post) => <PostCard post={post} />)}
+        </div>
+        <p class="feed-empty sheet" hidden={ownPosts.length > 0}>No posts yet.</p>
       </section>
     </div>
   </div>
+  <script type="application/json" id="archive-personas" set:html={JSON.stringify(personaBoot).replaceAll('<', '\\u003c')} />
+  <script type="application/json" id="archive-feeds" set:html={JSON.stringify(feeds).replaceAll('<', '\\u003c')} />
 </BaseLayout>
+
+<script>
+  import { startArchiveFeed } from '../../scripts/feed-client';
+  startArchiveFeed();
+</script>

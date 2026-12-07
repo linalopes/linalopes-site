@@ -1,6 +1,7 @@
 ---
 import Avatar from './Avatar.astro';
 import CommentThread from './CommentThread.astro';
+import RichText from './RichText.astro';
 import type { ResolvedPost } from '../lib/demo-feed';
 import { formatFeedDate } from '../lib/dates';
 import { href } from '../lib/paths';
@@ -11,13 +12,7 @@ interface Props {
 
 const { post } = Astro.props;
 const titleId = `post-${post.id}`;
-const mediaSrc =
-  post.mediaUrl === ''
-    ? ''
-    : post.mediaUrl.startsWith('https://')
-      ? post.mediaUrl
-      : href(post.mediaUrl);
-const poster = href('fixtures/spools.svg');
+const mediaSrc = post.mediaUrl.startsWith('https://') ? post.mediaUrl : '';
 ---
 
 <article class="post" id={titleId} data-category={post.category} data-post-id={post.id} aria-labelledby={`${titleId}-name`}>
@@ -31,7 +26,9 @@ const poster = href('fixtures/spools.svg');
     </a>
     <time class="post__time" datetime={post.postedOn}>{formatFeedDate(post.postedOn)}</time>
   </header>
-  <p class="post__body">{post.body}</p>
+  <p class="post__body">
+    <RichText text={post.body} />
+  </p>
   {
     post.kind === 'image' && mediaSrc && (
       <figure class="post__media">
@@ -40,34 +37,29 @@ const poster = href('fixtures/spools.svg');
     )
   }
   {
-    post.kind === 'video' && (
+    post.kind === 'video' && mediaSrc && (
       <figure class="post__media post__media--video">
-        {
-          mediaSrc ? (
-            <video controls preload="none" poster={poster}>
-              <source src={mediaSrc} />
-              {post.mediaAlt}
-            </video>
-          ) : (
-            <img src={poster} alt={post.mediaAlt} width="1200" height="675" />
-          )
-        }
+        <video controls preload="none">
+          <source src={mediaSrc} />
+          {post.mediaAlt}
+        </video>
         <span class="play" aria-hidden="true"></span>
       </figure>
     )
   }
+  {post.kind === 'video' && !mediaSrc && <p class="post__body">Media unavailable. {post.mediaAlt}</p>}
   <div class="post__actions">
     <button type="button" disabled aria-disabled="true">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4.6-7 9-7 9z"/></svg>
-      <span class="visually-hidden">Like, demo only</span>
+      <span class="visually-hidden">Like, not available</span>
     </button>
     <button type="button" disabled aria-disabled="true">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v9H8l-3 3z"/></svg>
-      <span class="visually-hidden">Reply, demo only</span>
+      <span class="visually-hidden">Reply, not available</span>
     </button>
     <button type="button" disabled aria-disabled="true">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M10 7H5v12h12v-5"/></svg>
-      <span class="visually-hidden">Share, demo only</span>
+      <span class="visually-hidden">Share, not available</span>
     </button>
   </div>
   {

@@ -27,15 +27,15 @@ test('the built feed is a fixture social surface', () => {
   assert.match(html, /Lina, the Artist in Residence/);
   assert.match(html, /Lina, the Data Scientist/);
   assert.match(html, /@lina\.kinetic/);
-  assert.match(html, /data-feed-source="fixture"/);
-  assert.match(html, /disabled/);
-  assert.match(html, /Demo only/);
-  assert.match(html, /fixture-post-video/);
-  assert.match(html, /Have you checked the friction/);
+  assert.match(html, /data-feed-source="snapshot"/);
+  assert.match(html, /Six Linas\. No posts yet\./);
+  assert.match(html, /New post/);
+  assert.match(html, /Refresh/);
+  assert.doesNotMatch(html, /fixture-post-video/);
+  assert.doesNotMatch(html, /Demo only/);
+  assert.doesNotMatch(html, /Have you checked the friction/);
   assert.match(html, /\/linasverse\/lina\/artist-in-residence\//);
   assert.match(html, /\/linasverse\/collage\/fragment-a\.svg/);
-  assert.match(html, /\/linasverse\/fixtures\/trace\.svg/);
-  assert.match(html, /\/linasverse\/fixtures\/spools\.svg/);
   assert.match(html, /#EA7DFF/i);
   assert.match(html, /Space Grotesk/);
   assert.doesNotMatch(html, /docs\.google\.com/);
@@ -74,7 +74,8 @@ test('persona, about, and contact pages ship', () => {
 
   const residency = read('lina/artist-in-residence/index.html');
   assert.match(residency, /Paris, France · 2026–2027/);
-  assert.match(residency, /Have you checked the friction/);
+  assert.match(residency, /No posts yet/);
+  assert.doesNotMatch(residency, /Have you checked the friction/);
   const dataScientist = read('lina/data-scientist/index.html');
   assert.doesNotMatch(dataScientist, /Paris, France/);
   assert.doesNotMatch(dataScientist, /2026–2027/);

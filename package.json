@@ -12,7 +12,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node --experimental-strip-types --test test/foundation.test.mjs",
+    "test": "node --experimental-strip-types --test test/foundation.test.mjs test/feeds.test.mjs",
+    "refresh-feeds": "node --experimental-strip-types scripts/refresh-feeds.ts",
     "test:dist": "node --test test/dist.test.mjs"
   },
   "dependencies": {
@@ -20,6 +21,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@types/node": "^22.20.7",
     "typescript": "5.9.3"
   }
 }

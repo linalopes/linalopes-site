@@ -9,18 +9,19 @@ Lina's Verse is a static net-art site. One person posts as several personas. Vis
 - Space Grotesk, Inter, and Courier Prime, and the palette in `docs/brand.md`.
 - White sheets, pink bands, deep-purple text, turquoise only on deep purple.
 - No persona color system.
-- The six founding names, slugs, handles, and role lines are already in `src/content/personas/`. Do not invent biographies, interests, relationships, projects, or photos. Replace the biography sentence with the owner's approved text.
-- Demo data stays labeled `fixture`.
-- CSV URLs, when they exist, are pasted into `postsCsvUrl` and `commentsCsvUrl` in `src/config/feeds.ts`. Do not invent sheet ids, form ids, or column schemas.
-- Media is an `https` Cloudinary URL, or an SVG fixture already in `public/fixtures/`. Do not commit image or video binaries.
+- The six founding names, slugs, handles, and role lines are already in `src/content/personas/`. Do not invent biographies, interests, relationships, projects, or photos. Do not rewrite those files.
+- Demo data stays labeled `fixture` and is not shown as the published archive.
+- CSV URLs live only in `postsCsvUrl` and `commentsCsvUrl` in `src/config/feeds.ts`. Form URLs and entry ids live only in `src/config/forms.ts`. Do not invent sheet ids, form ids, or column schemas.
+- Media is an `https` Cloudinary URL. Do not commit image or video binaries.
 - Internal links use `href()` from `src/lib/paths.ts` so the `/linasverse` base stays intact.
-- The comment control stays disabled until it can open a Google Form with a post id. Do not add a login, a database, or an inline editor.
+- New post and Comment open the configured Google Forms. Do not add a login, a database, or an inline editor.
+- Permanent ids come from `crypto.randomUUID()` at the moment of the click. Publishing behavior is documented in `docs/publishing.md`.
 
-## Do not add yet
+## Do not add
 
-Google Forms, CSV parsers, permanent post ids, live feed refresh, AI agents, p5.js, D3.js, automated comments, Supabase, or a CMS.
+AI agents, p5.js, D3.js, automated comments, Supabase, Firebase, Apps Script, or a CMS.
 
-SchoolAI's landing page is a reference for the future CSV pipeline. Do not copy its spreadsheet or its columns. See `docs/architecture.md`.
+SchoolAI's landing page is the reference for the CSV pipeline. Do not copy its spreadsheet or its columns. See `docs/architecture.md`.
 
 ## Check before handing back
 

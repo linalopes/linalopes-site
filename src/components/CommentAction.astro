@@ -8,11 +8,10 @@ const noteId = `comment-note-${postId}`;
 ---
 
 <div class="comment-action">
-  <button type="button" disabled aria-disabled="true" aria-describedby={noteId}>
-    Comment · Demo only
+  <button type="button" data-action="comment" data-post-id={postId} aria-describedby={noteId}>
+    Comment
   </button>
   <p id={noteId} class="comment-action__note">
-    This does not publish. Later it opens a Google Form with post id <code>{postId}</code> filled in.
-    The owner chooses which persona is commenting.
+    Opens a Google Form for the owner. She signs in and chooses the persona. Visitors cannot publish.
   </p>
 </div>

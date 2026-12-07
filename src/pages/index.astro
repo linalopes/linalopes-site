@@ -4,14 +4,15 @@ import Collage from '../components/Collage.astro';
 import PersonaDirectory from '../components/PersonaDirectory.astro';
 import PostCard from '../components/PostCard.astro';
 import { site } from '../config/site';
-import { feedCategories } from '../data/fixtures/feed';
-import { loadFixtureFeed } from '../lib/personas';
+import { feedCategories } from '../lib/feeds/contract';
+import { loadArchiveFeed, toResolvedPersona } from '../lib/personas';
 
-const { personas, posts } = await loadFixtureFeed();
+const { personas, posts, feeds } = await loadArchiveFeed();
 const filters = [
   { id: 'all', label: 'All' },
   ...feedCategories.map((id) => ({ id, label: id.charAt(0).toUpperCase() + id.slice(1) })),
 ];
+const personaBoot = personas.map(toResolvedPersona);
 ---
 
 <BaseLayout title={site.name} description={site.description}>
@@ -36,10 +37,14 @@ const filters = [
         <h2 id="linas-title">The Linas</h2>
         <PersonaDirectory personas={personas} layout="list" />
       </aside>
-      <section class="feed" aria-labelledby="feed-title" data-feed-source="fixture">
+      <section class="feed" aria-labelledby="feed-title" data-feed-source="snapshot" data-empty-copy="Six Linas. No posts yet.">
         <div class="feed__bar">
           <h2 id="feed-title">Feed</h2>
-          <div class="filters" role="toolbar" aria-label="Filter fixtures">
+          <div class="feed__tools">
+            <button class="publish-button" type="button" data-action="new-post">New post</button>
+            <button class="publish-button" type="button" data-action="refresh">Refresh</button>
+          </div>
+          <div class="filters" role="toolbar" aria-label="Filter the feed">
             {
               filters.map((filter, index) => (
                 <button type="button" data-filter={filter.id} aria-pressed={index === 0 ? 'true' : 'false'}>
@@ -49,39 +54,19 @@ const filters = [
             }
           </div>
         </div>
-        <p class="feed-note">Design fixtures, not the archive.</p>
+        <p class="feed-status" role="status"></p>
         <div class="feed-list">
           {posts.map((post) => <PostCard post={post} />)}
         </div>
-        <p class="feed-empty" hidden>No fixture posts in this set.</p>
+        <p class="feed-empty" hidden={posts.length > 0}>Six Linas. No posts yet.</p>
       </section>
     </div>
   </div>
+  <script type="application/json" id="archive-personas" set:html={JSON.stringify(personaBoot).replaceAll('<', '\\u003c')} />
+  <script type="application/json" id="archive-feeds" set:html={JSON.stringify(feeds).replaceAll('<', '\\u003c')} />
 </BaseLayout>
 
 <script>
-  const root = document.querySelector('[data-feed-source]');
-  if (root instanceof HTMLElement) {
-    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
-    const posts = [...root.querySelectorAll<HTMLElement>('[data-category]')];
-    const empty = root.querySelector('.feed-empty');
-
-    const apply = (filter: string) => {
-      let shown = 0;
-      for (const post of posts) {
-        const visible = filter === 'all' || post.dataset.category === filter;
-        post.hidden = !visible;
-        if (visible) shown += 1;
-      }
-      if (empty instanceof HTMLElement) empty.hidden = shown > 0;
-    };
-
-    for (const button of buttons) {
-      button.addEventListener('click', () => {
-        const filter = button.dataset.filter ?? 'all';
-        for (const item of buttons) item.setAttribute('aria-pressed', item === button ? 'true' : 'false');
-        apply(filter);
-      });
-    }
-  }
+  import { startArchiveFeed } from '../scripts/feed-client';
+  startArchiveFeed();
 </script>

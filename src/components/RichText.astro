@@ -1,0 +1,47 @@
+---
+import { parseRichText, type RichNode } from '../lib/feeds/rich-text';
+
+interface Props {
+  text?: string;
+  node?: RichNode;
+}
+
+const { text, node } = Astro.props;
+const nodes = node ? [node] : parseRichText(text ?? '');
+---
+
+{
+  nodes.map((item) => {
+    if (item.type === 'text') return item.text;
+    if (item.type === 'break') return <br />;
+    if (item.type === 'code') return <code>{item.text}</code>;
+    if (item.type === 'bold') {
+      return (
+        <strong>
+          {item.children.map((child) => (
+            <Astro.self node={child} />
+          ))}
+        </strong>
+      );
+    }
+    if (item.type === 'italic') {
+      return (
+        <em>
+          {item.children.map((child) => (
+            <Astro.self node={child} />
+          ))}
+        </em>
+      );
+    }
+    if (item.type === 'link') {
+      return (
+        <a href={item.href} rel="noreferrer noopener">
+          {item.children.map((child) => (
+            <Astro.self node={child} />
+          ))}
+        </a>
+      );
+    }
+    return null;
+  })
+}

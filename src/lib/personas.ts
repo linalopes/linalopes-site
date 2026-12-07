@@ -1,6 +1,11 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { isListedPersona } from '../content/persona-fields';
+import commentsSnapshot from '../data/feeds/comments.json';
+import postsSnapshot from '../data/feeds/posts.json';
 import { resolveDemoFeed, type ResolvedPersona, type ResolvedPost } from './demo-feed';
+import type { PublishedFeeds } from './feeds/contract';
+import { resolveArchive } from './feeds/resolve';
+import { parseCommentsSnapshot, parsePostsSnapshot } from './feeds/snapshot';
 
 export type PersonaEntry = CollectionEntry<'personas'>;
 
@@ -30,6 +35,25 @@ export async function loadListedPersonas(): Promise<PersonaEntry[]> {
   return entries
     .filter((entry) => isListedPersona(entry.data.status))
     .sort((a, b) => a.data.order - b.data.order || a.data.slug.localeCompare(b.data.slug));
+}
+
+export function loadPublishedFeeds(): PublishedFeeds {
+  return {
+    posts: parsePostsSnapshot(postsSnapshot),
+    comments: parseCommentsSnapshot(commentsSnapshot),
+  };
+}
+
+/** The public archive. Fixture posts are not included. */
+export async function loadArchiveFeed(): Promise<{
+  personas: PersonaEntry[];
+  posts: ResolvedPost[];
+  feeds: PublishedFeeds;
+}> {
+  const personas = await loadListedPersonas();
+  const feeds = loadPublishedFeeds();
+  const posts = resolveArchive(feeds, personas.map(toResolvedPersona));
+  return { personas, posts, feeds };
 }
 
 export async function loadFixtureFeed(): Promise<{ personas: PersonaEntry[]; posts: ResolvedPost[] }> {
